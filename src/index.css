@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', Georgia, serif;
+  --color-ink: #171a2f;
+  --color-muted: #5d6178;
+  --color-desk: #e9ebf2;
+  --color-line: #d9dce7;
+  --color-brand: #3d3bd6;
+  --color-brand-dark: #2b29a8;
+  --color-marker: #ffd95a;
+}
+
+body { @apply bg-desk font-sans text-ink antialiased; }
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+
+@utility btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-40; }
+.btn-primary { @apply btn bg-brand text-white hover:bg-brand-dark; }
+.btn-ghost { @apply btn border border-line bg-white hover:border-brand hover:text-brand; }
+.icon-btn { @apply cursor-pointer rounded-md p-1.5 text-muted transition hover:bg-desk hover:text-ink disabled:cursor-not-allowed disabled:opacity-30; }
+.input { @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm transition outline-none focus:border-brand focus:ring-3 focus:ring-brand/15; }
+
+/* A4 sheet: 210mm x 297mm */
+.sheet { width: 210mm; min-height: 297mm; padding: 14mm; background: #fff; color: #1d1f2b; line-height: 1.5; overflow-wrap: anywhere; }
+.sheet h1, .sheet h2, .sheet h3 { line-height: 1.25; }
+.sheet h2, .sheet h3 { break-after: avoid; }
+.cv-item { break-inside: avoid; }
+
+/* landing page: the sheet "writes itself" once */
+.hero-sheet .cv-block { animation: write 0.6s ease both; }
+.hero-sheet .cv-block:nth-of-type(2) { animation-delay: 0.25s; }
+.hero-sheet .cv-block:nth-of-type(3) { animation-delay: 0.5s; }
+.hero-sheet .cv-block:nth-of-type(4) { animation-delay: 0.75s; }
+@keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+@page { size: A4; margin: 14mm; }
+@media print {
+  html, body { background: #fff; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .sheet { width: auto; min-height: 0; padding: 0; }
+}
